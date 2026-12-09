@@ -167,8 +167,8 @@
   .with-rules .time { font-size: min(16vw, 36vh); }
   .time.long { font-size: min(15vw, 34vh); }
   .with-rules .time.long { font-size: min(11.5vw, 32vh); }
-  .time.over { font-size: min(10vw, 24vh); letter-spacing: -.02em; text-align: center; }
-  .with-rules .time.over { font-size: min(7vw, 20vh); }
+  .time.over { font-size: min(7.5vw, 17vh); line-height: 1.1; letter-spacing: -.02em; text-align: center; }
+  .with-rules .time.over { font-size: min(5.4vw, 14vh); }
   .endinfo { font-size: clamp(1.1rem, 3vw, 3.2rem); font-weight: 600; margin-top: 1vh; }
   .endinfo b { color: var(--state); font-variant-numeric: tabular-nums; transition: color 1s; }
   .progress { width: 80%; height: clamp(10px, 1.6vh, 18px); border-radius: 999px; background: rgba(0,87,156,.1); margin-top: 3vh; overflow: hidden; }
@@ -529,12 +529,12 @@ function tick() {
   if (rem <= 0) {
     if (!document.body.classList.contains("done")) {
       document.body.className = touch + "done";
-      $("labelLeft").textContent = "Ende der Bearbeitungszeit";
-      $("time").textContent = "Zeit abgelaufen";
+      $("labelLeft").textContent = "\u00a0";
+      $("time").textContent = "Ende der Bearbeitungszeit";
       $("time").classList.add("over");
-      $("endinfo").innerHTML = `Bitte Stifte ablegen und Arbeiten abgeben`;
+      $("endinfo").innerHTML = `Bitte die Arbeiten abgeben`;
       if ($("sound").checked) gong();
-    } else { $("time").textContent = "Zeit abgelaufen"; $("time").classList.add("over"); }
+    } else { $("time").textContent = "Ende der Bearbeitungszeit"; $("time").classList.add("over"); }
   } else {
     $("labelLeft").textContent = state.ready ? "Bearbeitungszeit" : "Verbleibende Zeit";
     $("endinfo").innerHTML = `${state.ready ? "Ende wäre um" : "Ende um"} <b id="endAt">${hm(end)}</b> Uhr`;
